@@ -173,7 +173,10 @@ export XDG_CONFIG_HOME="$HOME/.config"
   setopt interactive_comments
 
   if (( $+commands[aws-vault] )); then
-    if (( $+commands[gopass] )); then
+    if [[ $OSTYPE == darwin* ]]; then
+      export AWS_VAULT_BACKEND=keychain
+      export AWS_VAULT_PROMPT=osascript
+    elif (( $+commands[gopass] )); then
       export AWS_VAULT_BACKEND=pass
       export AWS_VAULT_PROMPT=osascript
       export AWS_VAULT_PASS_CMD=gopass
